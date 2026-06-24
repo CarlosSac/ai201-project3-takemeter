@@ -1,4 +1,4 @@
-# TakeMeter — r/soccer Discourse Classifier
+# TakeMeter - r/soccer Discourse Classifier
 
 ## Project Overview
 
