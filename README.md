@@ -6,6 +6,12 @@ This project fine-tunes a text classifier to categorize r/soccer comments into t
 
 ---
 
+## Demo Video
+
+[Link to be added]
+
+---
+
 ## Community
 
 **r/soccer** was chosen because it produces all three discourse modes naturally and in high volume. Match threads flood with immediate reactions, transfer rumors generate bold assertions, and tactical posts attract structured arguments with historical references. The community also actively distinguishes between "hot takes" and "actual analysis," making the taxonomy meaningful to real users rather than imposed from outside. I use comments under posts rather than the posts themselves because most posts are news, match clips, or match results. Comments have the spontaneous reactions and informal arguments we want to capture. The volume of public posts made collecting 200 diverse labeled examples.
@@ -193,19 +199,19 @@ The confusion matrix shows one completely directional pattern: `analysis` → `h
 
 In r/soccer, analysis and hot takes often look nearly identical on the surface. Both are assertive. Both sometimes cite evidence. Both use informal language. The distinction relies on whether evidence is load-bearing or decorative. This requires understanding the argumentative role of a sentence, not just its vocabulary. DistilBERT's token-level representations capture what words appear, not how they function in an argument. Three examples illustrate this:
 
-**Error 1 — Analysis predicted as hot_take (confidence: 0.37):**
+**Error 1 - Analysis predicted as hot_take (confidence: 0.37):**
 
 > "Blatter proposed 4 quarters in 1994. Infantino is just the latest evolution of the same kind of monster. The next one will be even worse. FIFA should be broken up."
 
 The historical reference to 1994 is the argument. It establishes a pattern of FIFA leadership behavior. But the accusatory framing ("the same kind of monster") reads like a hot take stylistically. The model weighted tone over structure.
 
-**Error 2 — Analysis predicted as hot_take (confidence: 0.37):**
+**Error 2 - Analysis predicted as hot_take (confidence: 0.37):**
 
 > "Because it wasn't in the box and there was a defending player in the area, it wasn't reviewable because it wasn't a denial of an obvious goal scoring opportunity. I understand the rule but similarly to corners, it should be reviewable and reversible."
 
 A precise explanation of VAR eligibility criteria with a specific rule reference. The model couldn't distinguish "citing a rule as load-bearing evidence" from "asserting an opinion confidently." Both patterns appear frequently in hot takes.
 
-**Error 3 — Analysis predicted as hot_take (confidence: 0.39):**
+**Error 3 - Analysis predicted as hot_take (confidence: 0.39):**
 
 > "It's totally reasonable to ask for a comment about how all these stars including him are still performing and scoring at the World Cup. It's like asking Federer about Nadal or Hamilton about Verstappen. Not asking f-- Harry about Voldemort."
 
@@ -257,12 +263,6 @@ The fine-tuned model did not meet the success criteria defined in `planning.md` 
 
 ---
 
-## Demo Video
-
-[Link to be added]
-
----
-
 ## Spec Reflection
 
 **One way the spec helped:**
@@ -279,14 +279,14 @@ The spec recommends collecting at least 200 examples but doesn't prescribe a min
 
 Claude (claude.ai) was used at every stage of this project.
 
-**Instance 1 — Label stress-testing before annotation:**
+**Instance 1: Label stress-testing before annotation:**
 
 Before collecting any examples, Claude was given the three label definitions and decision rules and asked to generate 10 boundary comments — 5 at the `hot_take`/`analysis` boundary, 5 at the `reaction`/`hot_take` boundary. Claude produced comments like "Made more tackles/interceptions than Mbappe did all La Liga season" as a boundary case. Attempting to classify these revealed that the original decision rule ("does a stat appear?") was insufficient, and the rule was revised to ask specifically whether evidence was load-bearing or decorative. The generated comments were discarded, none entered the dataset.
 
-**Instance 2 — Batch pre-labeling and selection:**
+**Instance 2: Batch pre-labeling and selection:**
 
 For each thread pasted into the conversation, Claude read all comments, selected the ones worth including, assigned a label using the definitions from `planning.md`, and wrote a rationale in the notes column. One explicit override: a comment about Jordi Alba's career was flagged as potential `analysis` by Claude but relabeled `hot_take` after identifying that it as a joke setup rather than a genuine structural argument.
 
-**Instance 3 — Failure analysis:**
+**Instance 3: Failure analysis:**
 
 After running Section 4, the 9 wrong predictions were pasted into the conversation and Claude was asked to identify patterns. Claude identified the directional `analysis` → `hot_take` collapse, the uniformly low confidence scores, and suggested that short `analysis` comments might be more likely to be mislabeled. The human verified each pattern by re-reading the examples. The short-comment pattern was discarded: five of the six mislabeled analysis examples are not short, so the pattern didn't hold consistently enough to report.
