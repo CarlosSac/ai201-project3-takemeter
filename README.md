@@ -8,7 +8,7 @@ This project fine-tunes a text classifier to categorize r/soccer comments into t
 
 ## Demo Video
 
-[Link to be added]
+[Watch on YouTube](https://youtu.be/2bDH0UKjMhY)
 
 ---
 
