@@ -6,12 +6,6 @@ This project fine-tunes a text classifier to categorize r/soccer comments into t
 
 ---
 
-## Demo Video
-
-[Watch on YouTube](https://youtu.be/2bDH0UKjMhY)
-
----
-
 ## Community
 
 **r/soccer** was chosen because it produces all three discourse modes naturally and in high volume. Match threads flood with immediate reactions, transfer rumors generate bold assertions, and tactical posts attract structured arguments with historical references. The community also actively distinguishes between "hot takes" and "actual analysis," making the taxonomy meaningful to real users rather than imposed from outside. I use comments under posts rather than the posts themselves because most posts are news, match clips, or match results. Comments have the spontaneous reactions and informal arguments we want to capture. The volume of public posts made collecting 200 diverse labeled examples.
